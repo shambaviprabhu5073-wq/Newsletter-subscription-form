@@ -1,0 +1,6 @@
+{
+  "name": "EverLeaf Club",
+  "description": "EverLeaf Club – Discover • Learn • Grow. A minimal Blush Pink and Mauve newsletter registration website.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EverLeaf Club – Discover • Learn • Grow</title>
+    <meta
+      name="description"
+      content="EverLeaf Club – Discover • Learn • Grow. Register for curated newsletters, select your subscription plan, and claim your complimentary welcome gift."
+    />
+    <meta property="og:title" content="EverLeaf Club – Discover • Learn • Grow" />
+    <meta
+      property="og:description"
+      content="Join EverLeaf Club for thoughtful daily, weekly, or monthly editions tailored to your reading interests."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Elegant Editorial Typography: Cormorant Garamond (Display) + Plus Jakarta Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <!-- Header Section -->
+      <header class="site-header">
+        <div class="container header-inner">
+          <p class="brand-tagline">DISCOVER &bull; LEARN &bull; GROW</p>
+          <h1 class="brand-title">EverLeaf Club</h1>
+          <p id="personalizedWelcome" class="welcome-message">
+            Thoughtful reading curated for curious minds. Complete your registration below to choose your edition and complimentary welcome gift.
+          </p>
+        </div>
+      </header>
+
+      <!-- Animated Registration Progress Indicator -->
+      <section class="progress-section" aria-label="Registration progress">
+        <div class="container">
+          <div class="progress-card">
+            <div class="progress-header">
+              <span class="progress-title">Membership Setup</span>
+              <span id="progressText" class="progress-count">0 of 5 sections complete</span>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              id="progressBarRole"
+            >
+              <div id="progressBarFill" class="progress-fill"></div>
+            </div>
+            <nav class="progress-steps" aria-label="Form sections">
+              <a href="#section-personal" class="step-item" data-step="personal">1. Personal Details</a>
+              <a href="#section-interests" class="step-item" data-step="interests">2. Reading Interests</a>
+              <a href="#section-frequency" class="step-item" data-step="frequency">3. Frequency</a>
+              <a href="#section-plans" class="step-item" data-step="plans">4. Subscription</a>
+              <a href="#section-gifts" class="step-item" data-step="gifts">5. Free Gift</a>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Registration Workspace -->
+      <main class="main-content">
+        <div class="container">
+          <!-- Registration Form View -->
+          <form id="registrationForm" class="registration-layout" novalidate>
+            <!-- Left Column: Form Sections -->
+            <div class="form-column">
+              <!-- Global Validation Banner (Hidden until validation fails on submit) -->
+              <div id="formAlertBanner" class="form-alert-banner" role="alert" hidden>
+                <p id="formAlertText" class="form-alert-text"></p>
+              </div>
+
+              <!-- Section 1: Personal Details -->
+              <section id="section-personal" class="form-section">
+                <div class="section-heading-group">
+                  <span class="section-index">01</span>
+                  <div>
+                    <h2 class="section-title">Personal Details</h2>
+                    <p class="section-subtitle">
+                      Tell us where to send your curated editions and complimentary welcome gift.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="fields-grid">
+                  <div class="field-group field-full">
+                    <label for="fullName" class="field-label">
+                      Full Name <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="fullName"
+                      name="fullName"
+                      class="text-input"
+                      placeholder="Enter your full name"
+                      autocomplete="name"
+                      required
+                    />
+                    <p id="fullNameError" class="field-error" aria-live="polite"></p>
+                  </div>
+
+                  <div class="field-group">
+                    <label for="emailAddress" class="field-label">
+                      Email Address <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      id="emailAddress"
+                      name="emailAddress"
+                      class="text-input"
+                      placeholder="you@example.com"
+                      autocomplete="email"
+                      required
+                    />
+                    <p id="emailAddressError" class="field-error" aria-live="polite"></p>
+                  </div>
+
+                  <div class="field-group">
+                    <label for="phoneNumber" class="field-label">
+                      Phone Number <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      id="phoneNumber"
+                      name="phoneNumber"
+                      class="text-input"
+                      placeholder="10-digit mobile number"
+                      autocomplete="tel"
+                      required
+                    />
+                    <p id="phoneNumberError" class="field-error" aria-live="polite"></p>
+                  </div>
+
+                  <div class="field-group field-full">
+                    <label for="completeAddress" class="field-label">
+                      Complete Address <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <textarea
+                      id="completeAddress"
+                      name="completeAddress"
+                      class="text-input textarea-input"
+                      rows="3"
+                      placeholder="House or apartment number, street, city, state, and postal code"
+                      autocomplete="street-address"
+                      required
+                    ></textarea>
+                    <p id="completeAddressError" class="field-error" aria-live="polite"></p>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Section 2: Newsletter Preferences -->
+              <section id="section-interests" class="form-section">
+                <div class="section-heading-group">
+                  <span class="section-index">02</span>
+                  <div>
+                    <h2 class="section-title">Newsletter Preferences</h2>
+                    <p class="section-subtitle">
+                      Select your reading interests and how often you wish to hear from us.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Choose Reading Interests (Checkboxes) -->
+                <div class="preference-block">
+                  <fieldset class="fieldset-reset">
+                    <legend class="group-label">
+                      Choose Reading Interests <span class="group-hint">(Select one or more)</span>
+                    </legend>
+                    <div class="checkbox-grid">
+                      <label class="choice-control checkbox-control">
+                        <input
+                          type="checkbox"
+                          name="interests"
+                          value="Nature & Gardening"
+                          class="visually-hidden-input"
+                        />
+                        <span class="custom-checkbox" aria-hidden="true"></span>
+                        <span class="choice-text-wrap">
+                          <span class="choice-title">Nature &amp; Gardening</span>
+                          <span class="choice-note">Seasonal botanicals, mindful cultivation, and outdoor living.</span>
+                        </span>
+                      </label>
+
+                      <label class="choice-control checkbox-control">
+                        <input
+                          type="checkbox"
+                          name="interests"
+                          value="Health & Wellness"
+                          class="visually-hidden-input"
+                        />
+                        <span class="custom-checkbox" aria-hidden="true"></span>
+                        <span class="choice-text-wrap">
+                          <span class="choice-title">Health &amp; Wellness</span>
+                          <span class="choice-note">Restorative habits, calm nutrition, and everyday balance.</span>
+                        </span>
+                      </label>
+
+                      <label class="choice-control checkbox-control">
+                        <input
+                          type="checkbox"
+                          name="interests"
+                          value="Lifestyle & Creativity"
+                          class="visually-hidden-input"
+                        />
+                        <span class="custom-checkbox" aria-hidden="true"></span>
+                        <span class="choice-text-wrap">
+                          <span class="choice-title">Lifestyle &amp; Creativity</span>
+                          <span class="choice-note">Intentional living, slow craft, and quiet studio rituals.</span>
+                        </span>
+                      </label>
+
+                      <label class="choice-control checkbox-control">
+                        <input
+                          type="checkbox"
+                          name="interests"
+                          value="Learning & Inspiration"
+                          class="visually-hidden-input"
+                        />
+                        <span class="custom-checkbox" aria-hidden="true"></span>
+                        <span class="choice-text-wrap">
+                          <span class="choice-title">Learning &amp; Inspiration</span>
+                          <span class="choice-note">Essays, notable thinkers, and enduring ideas worth keeping.</span>
+                        </span>
+                      </label>
+                    </div>
+                    <p id="interestsError" class="field-error" aria-live="polite"></p>
+                  </fieldset>
+                </div>
+
+                <!-- Preferred Newsletter Frequency (Radio Buttons) -->
+                <div id="section-frequency" class="preference-block">
+                  <fieldset class="fieldset-reset">
+                    <legend class="group-label">
+                      Preferred Newsletter Frequency <span class="group-hint">(Choose one)</span>
+                    </legend>
+                    <div class="radio-row">
+                      <label class="choice-control radio-control">
+                        <input
+                          type="radio"
+                          name="frequency"
+                          value="Daily"
+                          class="visually-hidden-input"
+                        />
+                        <span class="custom-radio" aria-hidden="true"></span>
+                        <span class="choice-title">Daily</span>
+                      </label>
+
+                      <label class="choice-control radio-control">
+                        <input
+                          type="radio"
+                          name="frequency"
+                          value="Weekly"
+                          class="visually-hidden-input"
+                        />
+                        <span class="custom-radio" aria-hidden="true"></span>
+                        <span class="choice-title">Weekly</span>
+                      </label>
+
+                      <label class="choice-control radio-control">
+                        <input
+                          type="radio"
+                          name="frequency"
+                          value="Monthly"
+                          class="visually-hidden-input"
+                        />
+                        <span class="custom-radio" aria-hidden="true"></span>
+                        <span class="choice-title">Monthly</span>
+                      </label>
+                    </div>
+                    <p id="frequencyError" class="field-error" aria-live="polite"></p>
+                  </fieldset>
+                </div>
+              </section>
+
+              <!-- Section 3: Subscription Selection -->
+              <section id="section-plans" class="form-section">
+                <div class="section-heading-group">
+                  <span class="section-index">03</span>
+                  <div>
+                    <h2 class="section-title">Subscription Selection</h2>
+                    <p class="section-subtitle">
+                      Choose a membership tier that fits your reading rhythm.
+                    </p>
+                  </div>
+                </div>
+
+                <fieldset class="fieldset-reset">
+                  <legend class="sr-only">Subscription plans</legend>
+                  <div class="pricing-grid">
+                    <label class="selection-card pricing-card">
+                      <input
+                        type="radio"
+                        name="subscriptionPlan"
+                        value="Daily"
+                        data-price="10"
+                        class="visually-hidden-input"
+                      />
+                      <span class="card-top-row">
+                        <span class="card-name">Daily</span>
+                        <span class="card-price">₹10</span>
+                      </span>
+                      <span class="card-description">Daily inspiration and updates.</span>
+                      <span class="card-state-label">Select Plan</span>
+                    </label>
+
+                    <label class="selection-card pricing-card">
+                      <input
+                        type="radio"
+                        name="subscriptionPlan"
+                        value="Weekly"
+                        data-price="50"
+                        class="visually-hidden-input"
+                      />
+                      <span class="card-top-row">
+                        <span class="card-name">Weekly</span>
+                        <span class="card-price">₹50</span>
+                      </span>
+                      <span class="card-description">Weekly curated stories and articles.</span>
+                      <span class="card-state-label">Select Plan</span>
+                    </label>
+
+                    <label class="selection-card pricing-card">
+                      <input
+                        type="radio"
+                        name="subscriptionPlan"
+                        value="Monthly"
+                        data-price="99"
+                        class="visually-hidden-input"
+                      />
+                      <span class="card-top-row">
+                        <span class="card-name">Monthly</span>
+                        <span class="card-price">₹99</span>
+                      </span>
+                      <span class="card-description">Monthly premium newsletter edition.</span>
+                      <span class="card-state-label">Select Plan</span>
+                    </label>
+
+                    <label class="selection-card pricing-card">
+                      <input
+                        type="radio"
+                        name="subscriptionPlan"
+                        value="Yearly"
+                        data-price="999"
+                        class="visually-hidden-input"
+                      />
+                      <span class="card-top-row">
+                        <span class="card-name">Yearly</span>
+                        <span class="card-price">₹999</span>
+                      </span>
+                      <span class="card-description">Full-year newsletter membership.</span>
+                      <span class="card-state-label">Select Plan</span>
+                    </label>
+                  </div>
+                  <p id="planError" class="field-error" aria-live="polite"></p>
+                </fieldset>
+              </section>
+
+              <!-- Section 4: Free Gift Selection -->
+              <section id="section-gifts" class="form-section">
+                <div class="section-heading-group">
+                  <span class="section-index">04</span>
+                  <div>
+                    <h2 class="section-title">Complimentary Welcome Gift</h2>
+                    <p class="section-subtitle">
+                      Select one welcome gift included with your EverLeaf Club membership.
+                    </p>
+                  </div>
+                </div>
+
+                <fieldset class="fieldset-reset">
+                  <legend class="sr-only">Free gift options</legend>
+                  <div class="gift-grid">
+                    <!-- Mystery Gift Box with CSS Reveal Effect -->
+                    <label class="selection-card gift-card mystery-gift-card">
+                      <input
+                        type="radio"
+                        name="freeGift"
+                        value="Surprise Gift Box"
+                        class="visually-hidden-input"
+                      />
+                      <span class="gift-header">
+                        <span class="card-name">Surprise Gift Box</span>
+                        <span class="gift-meta">Complimentary</span>
+                      </span>
+                      <span class="mystery-stage">
+                        <span class="mystery-veil">
+                          Hover or select to reveal what waits inside
+                        </span>
+                        <span class="mystery-revealed">
+                          Revealed: Pressed floral bookmark, wax seal stamp, and botanical tea sachet.
+                        </span>
+                      </span>
+                      <span class="card-state-label">Select Gift</span>
+                    </label>
+
+                    <label class="selection-card gift-card">
+                      <input
+                        type="radio"
+                        name="freeGift"
+                        value="Premium Notebook"
+                        class="visually-hidden-input"
+                      />
+                      <span class="gift-header">
+                        <span class="card-name">Premium Notebook</span>
+                        <span class="gift-meta">Complimentary</span>
+                      </span>
+                      <span class="card-description">
+                        Linen-bound blush journal with 160 archival cream ruled pages.
+                      </span>
+                      <span class="card-state-label">Select Gift</span>
+                    </label>
+
+                    <label class="selection-card gift-card">
+                      <input
+                        type="radio"
+                        name="freeGift"
+                        value="Exclusive Pen Set"
+                        class="visually-hidden-input"
+                      />
+                      <span class="gift-header">
+                        <span class="card-name">Exclusive Pen Set</span>
+                        <span class="gift-meta">Complimentary</span>
+                      </span>
+                      <span class="card-description">
+                        Two balanced matte-mauve brass rollerball pens in a keepsake sleeve.
+                      </span>
+                      <span class="card-state-label">Select Gift</span>
+                    </label>
+
+                    <label class="selection-card gift-card">
+                      <input
+                        type="radio"
+                        name="freeGift"
+                        value="Plantable Seed Kit"
+                        class="visually-hidden-input"
+                      />
+                      <span class="gift-header">
+                        <span class="card-name">Plantable Seed Kit</span>
+                        <span class="gift-meta">Complimentary</span>
+                      </span>
+                      <span class="card-description">
+                        Handcrafted wildflower seed paper cards and seasonal planting guide.
+                      </span>
+                      <span class="card-state-label">Select Gift</span>
+                    </label>
+                  </div>
+                  <p id="giftError" class="field-error" aria-live="polite"></p>
+                </fieldset>
+              </section>
+            </div>
+
+            <!-- Right Column: Sticky Live Registration Summary & Submit -->
+            <aside class="summary-column" aria-label="Registration summary">
+              <div class="summary-card">
+                <div class="summary-header">
+                  <p class="summary-kicker">Live Preview</p>
+                  <h2 class="summary-title">Registration Summary</h2>
+                </div>
+
+                <dl class="summary-list">
+                  <div class="summary-row">
+                    <dt class="summary-term">Subscriber Name</dt>
+                    <dd id="summaryName" class="summary-value is-placeholder">Not entered yet</dd>
+                  </div>
+
+                  <div class="summary-row">
+                    <dt class="summary-term">Reading Interests</dt>
+                    <dd id="summaryInterests" class="summary-value is-placeholder">None selected</dd>
+                  </div>
+
+                  <div class="summary-row">
+                    <dt class="summary-term">Newsletter Frequency</dt>
+                    <dd id="summaryFrequency" class="summary-value is-placeholder">Not selected</dd>
+                  </div>
+
+                  <div class="summary-row">
+                    <dt class="summary-term">Subscription Plan</dt>
+                    <dd id="summaryPlan" class="summary-value is-placeholder">Not selected</dd>
+                  </div>
+
+                  <div class="summary-row">
+                    <dt class="summary-term">Subscription Price</dt>
+                    <dd id="summaryPrice" class="summary-value tabular-num">₹0</dd>
+                  </div>
+
+                  <div class="summary-row">
+                    <dt class="summary-term">Selected Free Gift</dt>
+                    <dd id="summaryGift" class="summary-value is-placeholder">Not selected</dd>
+                  </div>
+                </dl>
+
+                <div class="summary-total-row">
+                  <span class="total-label">Total Amount</span>
+                  <span id="summaryTotal" class="total-amount tabular-num">₹0</span>
+                </div>
+
+                <div class="submit-block">
+                  <button type="submit" id="submitBtn" class="submit-button">
+                    Join EverLeaf Club
+                  </button>
+                  <p class="submit-note">
+                    Complimentary welcome gift ships free with your selected plan.
+                  </p>
+                </div>
+              </div>
+            </aside>
+          </form>
+
+          <!-- Registration Confirmation State (Hidden until successful submit) -->
+          <section
+            id="confirmationView"
+            class="confirmation-section"
+            aria-live="polite"
+            hidden
+          >
+            <div class="confirmation-card">
+              <p class="confirmation-kicker">Registration Status: Confirmed</p>
+              <h2 class="confirmation-headline">
+                Welcome to EverLeaf Club! Your journey of discovery, learning, and growth begins here.
+              </h2>
+              <p class="confirmation-lead">
+                Thank you for becoming a member. A confirmation copy of your reading profile and welcome gift dispatch notice is ready below.
+              </p>
+
+              <dl class="confirmation-details">
+                <div class="confirm-item">
+                  <dt class="confirm-term">Subscriber Name</dt>
+                  <dd id="confirmName" class="confirm-value"></dd>
+                </div>
+                <div class="confirm-item">
+                  <dt class="confirm-term">Registration Status</dt>
+                  <dd id="confirmStatus" class="confirm-value">Active Membership Confirmed</dd>
+                </div>
+                <div class="confirm-item">
+                  <dt class="confirm-term">Selected Subscription Plan</dt>
+                  <dd id="confirmPlan" class="confirm-value"></dd>
+                </div>
+                <div class="confirm-item">
+                  <dt class="confirm-term">Subscription Amount</dt>
+                  <dd id="confirmAmount" class="confirm-value tabular-num"></dd>
+                </div>
+                <div class="confirm-item">
+                  <dt class="confirm-term">Selected Free Gift</dt>
+                  <dd id="confirmGift" class="confirm-value"></dd>
+                </div>
+                <div class="confirm-item">
+                  <dt class="confirm-term">Newsletter Frequency &amp; Interests</dt>
+                  <dd id="confirmPreferences" class="confirm-value"></dd>
+                </div>
+              </dl>
+
+              <div class="confirmation-actions">
+                <button type="button" id="resetRegistrationBtn" class="secondary-button">
+                  Register Another Member
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Footer Section -->
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-brand-block">
+            <p class="footer-motto">Discover More. Grow More.</p>
+            <p class="footer-thanks">Thank you for choosing EverLeaf Club.</p>
+          </div>
+          <nav class="footer-links" aria-label="Legal">
+            <button type="button" class="footer-link-btn" data-modal="termsModal">
+              Terms &amp; Conditions
+            </button>
+            <span class="footer-sep" aria-hidden="true">/</span>
+            <button type="button" class="footer-link-btn" data-modal="privacyModal">
+              Privacy Policy
+            </button>
+          </nav>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Terms & Conditions Modal -->
+    <div id="termsModal" class="policy-modal" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle" hidden>
+      <div class="policy-modal-backdrop" data-close-modal="termsModal"></div>
+      <div class="policy-modal-panel">
+        <div class="policy-modal-header">
+          <h3 id="termsModalTitle" class="policy-modal-title">Terms &amp; Conditions</h3>
+          <button type="button" class="modal-close-btn" data-close-modal="termsModal" aria-label="Close Terms and Conditions">
+            Close
+          </button>
+        </div>
+        <div class="policy-modal-body">
+          <p>
+            EverLeaf Club memberships deliver curated editorial newsletters according to your selected Daily, Weekly, or Monthly schedule.
+          </p>
+          <p>
+            Each new membership includes one complimentary welcome gift dispatched to the postal address provided at registration. Subscriptions may be updated or cancelled before the next billing cycle.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacyModal" class="policy-modal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle" hidden>
+      <div class="policy-modal-backdrop" data-close-modal="privacyModal"></div>
+      <div class="policy-modal-panel">
+        <div class="policy-modal-header">
+          <h3 id="privacyModalTitle" class="policy-modal-title">Privacy Policy</h3>
+          <button type="button" class="modal-close-btn" data-close-modal="privacyModal" aria-label="Close Privacy Policy">
+            Close
+          </button>
+        </div>
+        <div class="policy-modal-body">
+          <p>
+            EverLeaf Club collects your name, email address, phone number, and postal address solely to deliver your subscribed editions and welcome gift.
+          </p>
+          <p>
+            We never sell, rent, or distribute subscriber contact information to third-party advertisers. You may request deletion of your subscriber record at any time.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
